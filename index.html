@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>पाठ योजना तैयारी साधन - हिंदी (अनुक्रमणिका आधारित)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tiro+Kannada&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap');
+
+  :root{
+    --primary:#1f4b7a;
+    --primary-dark:#143354;
+    --accent:#c98a2c;
+    --bg:#f4efe6;
+    --card:#ffffff;
+    --border:#c9b79a;
+    --text:#2b2117;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Noto Sans Devanagari','Tiro Kannada',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    margin:0;
+    padding:20px;
+    padding-bottom: 40px;
+  }
+  h1,h2,h3{font-family:'Noto Sans Devanagari','Tiro Kannada',sans-serif;}
+  .toolbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--primary);
+    color:#fff;
+    padding:14px 20px;
+    border-radius:10px;
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    margin-bottom:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+  }
+  .toolbar h1{font-size:18px; margin:0; margin-right:auto;}
+  button{
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+    border-radius:6px;
+    padding:9px 16px;
+    font-size:14px;
+    font-weight:600;
+    transition:.15s;
+  }
+  .btn-accent{background:var(--accent); color:#3a2600;}
+  .btn-accent:hover{filter:brightness(1.08);}
+  .btn-light{background:#fff; color:var(--primary);}
+  .btn-light:hover{background:#f0e6d6;}
+  .btn-danger{background:#a33232; color:#fff;}
+  .btn-danger:hover{background:#8a2727;}
+  .btn-outline{background:transparent; border:1px solid #fff; color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,.15);}
+
+  .school-info{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 22px;
+    margin-bottom:24px;
+    box-shadow:0 2px 6px rgba(0,0,0,.05);
+  }
+  .school-info h2{margin-top:0; color:var(--primary); font-size:19px; border-bottom:2px solid var(--accent); padding-bottom:8px;}
+  .info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:14px;
+  }
+  .field{display:flex; flex-direction:column; gap:4px;}
+  .field label{font-size:13px; font-weight:600; color:var(--primary-dark);}
+  .field input, .field select, textarea{
+    font-family:inherit;
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:8px 10px;
+    font-size:14px;
+    background:#fffdf9;
+    color:var(--text);
+    width:100%;
+  }
+  .field input:focus, textarea:focus{outline:2px solid var(--accent); border-color:var(--accent);}
+
+  #saveStatus{font-size:12px; color:#e9dcc3; margin-left:6px;}
+
+  .plans-container{display:flex; flex-direction:column; gap:28px;}
+
+  .lesson-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 22px 22px;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+    position:relative;
+    margin-bottom: 30px;
+  }
+  .lesson-card-header{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:12px; flex-wrap:wrap; gap:8px;
+  }
+  .lesson-card-header .tag{
+    background:var(--primary); color:#fff; padding:4px 12px; border-radius:20px; font-size:13px; font-weight:600;
+  }
+  .card-actions{display:flex; gap:8px;}
+  .card-actions button{padding:6px 12px; font-size:13px;}
+
+  .lp-title-row{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .lp-sub-row{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:12mm;
+    margin-bottom:12px;
+  }
+  .lp-fullwidth{margin-bottom:12px;}
+  
+  textarea{
+    resize:none; 
+    overflow:hidden; 
+    min-height:50px;
+    line-height: 1.4;
+  }
+  .lp-capacity textarea{min-height:60px;}
+
+  table.plan-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:6px;
+    font-size:11.5px;
+  }
+  table.plan-table th, table.plan-table td{
+    border:1px solid var(--border);
+    padding:6px 8px;
+    vertical-align:top;
+  }
+  table.plan-table th{
+    background:#efe2c8;
+    color:var(--primary-dark);
+    font-size:12px;
+  }
+  table.plan-table td textarea{
+    width:100%; 
+    border:none; 
+    background:transparent; 
+    font-size:10.5px;
+    line-height: 1.35;
+    padding:0;
+    margin:0;
+  }
+  table.plan-table td textarea:focus{outline:1px dashed var(--accent);}
+  .stage-cell{
+    background:#faf3e6;
+    font-weight:700;
+    color:var(--primary);
+    text-align:center;
+    width:110px;
+    vertical-align: middle;
+  }
+
+  .resources-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px;
+  }
+
+  .signature-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:16px; margin-bottom:15px;
+  }
+  .signature-row .field input{border-bottom:1px solid var(--text); border-top:none; border-left:none; border-right:none; border-radius:0; background:transparent;}
+
+  footer{text-align:center; color:#8a7c66; font-size:12px; margin-top:30px; padding-bottom:20px;}
+  footer a{color: var(--primary); text-decoration: none; font-weight: 600;}
+  footer a:hover{text-decoration: underline;}
+
+  @media print{
+    @page{ size:A4 landscape; margin:5mm; }
+    body{background:#fff; padding:0; font-size:9.5px;}
+    .toolbar, .card-actions, .screen-footer{display:none !important;}
+    .plans-container{gap:0;}
+    
+    .lesson-card{
+      box-shadow:none; 
+      border:none; 
+      padding:2px 4px; 
+      page-break-inside: avoid;
+      page-break-after: always;
+      margin-bottom: 0;
+      position: relative;
+      height: 98vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .lesson-card:last-child{page-break-after: auto;}
+    
+    .school-info{
+      box-shadow:none; 
+      border:1px solid #333; 
+      padding:8px; 
+      margin-bottom:8px;
+      page-break-after: avoid;
+    }
+    
+    .print-footer{
+      display: block !important;
+      position: relative;
+      margin-top: 4px;
+      text-align: center;
+      font-size: 9px;
+      color: #444;
+      border-top: 1px solid #bbb;
+      padding-top: 2px;
+    }
+    .print-footer a{
+      color: #1f4b7a;
+      text-decoration: none;
+    }
+
+    textarea{
+      border:none !important; 
+      resize:none !important; 
+      padding:0 !important; 
+      background: transparent !important;
+      overflow: visible !important;
+      height: auto !important;
+      max-height: none !important;
+      font-size: 9.5px !important;
+      line-height: 1.3 !important;
+    }
+    table.plan-table{margin-top:2px;}
+    table.plan-table th, table.plan-table td{
+      padding: 4px 6px !important;
+    }
+    .lp-title-row, .lp-sub-row, .lp-fullwidth, .resources-row{margin-bottom:2px !important;}
+    .signature-row{margin-top:4px !important; margin-bottom:6px !important;}
+
+    body.print-single .lesson-card{display:none !important;}
+    body.print-single .lesson-card.print-target{display:flex !important; page-break-after:auto; height:auto;}
+    body.print-single .school-info{display:block !important; page-break-after:avoid; margin-bottom:10px;}
+  }
+
+  .print-footer{display: none;}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <h1>📘 पाठ योजना तैयारी साधन - हिंदी (अनुक्रमणिका आधारित)</h1>
+  <span id="saveStatus">ऑटो-सेव: तैयार है</span>
+  <button class="btn-accent" onclick="loadAllLessons()">📑 सभी पाठ लोड करें</button>
+  <button class="btn-outline" onclick="printAll()">🖨️ सभी प्रिंट करें (2 पृष्ठ प्रति पाठ)</button>
+  <button class="btn-danger" onclick="resetToDefault()" style="font-size:12px; padding:6px 10px;">🔄 रीसेट करें</button>
+</div>
+
+<div class="school-info" id="schoolInfo">
+  <h2>विद्यालय की जानकारी</h2>
+  <div class="info-grid">
+    <div class="field"><label>विद्यालय का नाम</label><input type="text" id="schoolName" oninput="saveAll()"></div>
+    <div class="field"><label>तालुक</label><input type="text" id="taluk" oninput="saveAll()"></div>
+    <div class="field"><label>जिला</label><input type="text" id="district" oninput="saveAll()"></div>
+    <div class="field"><label>स्कूल क्लस्टर</label><input type="text" id="cluster" oninput="saveAll()"></div>
+    <div class="field"><label>शैक्षणिक वर्ष</label><input type="text" id="year" value="2026-27" oninput="saveAll()"></div>
+    <div class="field"><label>कक्षा</label><input type="text" id="className" value="हिन्दी (आई.आर. कक्षा)" oninput="saveAll()"></div>
+    <div class="field"><label>विषय</label><input type="text" id="subject" value="हिन्दी" oninput="saveAll()"></div>
+    <div class="field"><label>शिक्षक का नाम</label><input type="text" id="teacherName" oninput="saveAll()"></div>
+  </div>
+</div>
+
+<div class="plans-container" id="plansContainer"></div>
+
+<footer class="screen-footer">
+  SCHOOL RESOURCE CENTER: <a href="https://bilingualmediumschools.blogspot.com/" target="_blank">https://bilingualmediumschools.blogspot.com/</a>
+</footer>
+
+<template id="lessonTemplate">
+  <div class="lesson-card" data-id="">
+    <div class="lesson-card-header">
+      <span class="tag">पाठ योजना (2-पृष्ठ प्रारूप)</span>
+      <div class="card-actions">
+        <button class="btn-light" onclick="printSingle(this)">🖨️ यह पाठ प्रिंट करें</button>
+        <button class="btn-danger" onclick="deleteCard(this)">🗑️ हटाएं</button>
+      </div>
+    </div>
+
+    <div class="lp-title-row">
+      <div class="field">
+        <label>पाठ / शीर्षक</label>
+        <select class="f-unitName" onchange="onUnitChange(this); autoResizeAll();" oninput="saveAll()">
+          <option value="सेतुबंध">सेतुबंध (पृष्ठ 1-5)</option>
+          <option value="1. प्रार्थना">1. प्रार्थना - कविता (पृष्ठ 6-8)</option>
+          <option value="2. मिर्च-मसाला">2. मिर्च-मसाला - लोककथा (पृष्ठ 9-17)</option>
+          <option value="3. मेरा देश, मेरी माँ">3. मेरा देश, मेरी माँ - कहानी (पृष्ठ 18-27)</option>
+          <option value="4. शिक्षा">4. शिक्षा - कविता (पृष्ठ 28-33)</option>
+          <option value="5. महात्मा गांधी">5. महात्मा गांधी - व्यक्ति परिचय (पृष्ठ 34-38)</option>
+          <option value="6. समाचार पत्र की आत्मकथा">6. समाचार पत्र की आत्मकथा - आत्मकथा (पृष्ठ 39-49)</option>
+          <option value="7. बंदर बाँट">7. बंदर बाँट - कविता (पृष्ठ 50-56)</option>
+          <option value="8. छुट्टी पत्र">8. छुट्टी पत्र - पत्र-लेखन (पृष्ठ 57-61)</option>
+          <option value="9. मोबाइल का बोलबाला">9. मोबाइल का बोलबाला - एकांकी (पृष्ठ 62-70)</option>
+        </select>
+      </div>
+      <div class="field"><label>विधा (Genre)</label>
+        <select class="f-genre" oninput="saveAll()">
+          <option value="कविता / पठन">कविता / पठन</option>
+          <option value="लोककथा / कहानी">लोककथा / कहानी</option>
+          <option value="व्यक्ति परिचय / आत्मकथा">व्यक्ति परिचय / आत्मकथा</option>
+          <option value="पत्र-लेखन / एकांकी">पत्र-लेखन / एकांकी</option>
+        </select>
+      </div>
+      <div class="field"><label>क्षेत्र</label>
+        <select class="f-field" oninput="saveAll()">
+          <option>हिन्दी साहित्य एवं भाषा कौशल</option>
+          <option>नैतिक मूल्य एवं रचनात्मक लेखन</option>
+        </select>
+      </div>
+      <div class="field"><label>दिनांक</label><input type="date" class="f-date" oninput="saveAll()"></div>
+    </div>
+
+    <div class="lp-sub-row">
+      <div class="field"><label>स्रोत / पुस्तक</label><input type="text" class="f-author" value="हिन्दी पाठ्यपुस्तक" oninput="saveAll()"></div>
+      <div class="field"><label>पृष्ठ संख्या</label><input type="text" class="f-pageno" value="1-70" oninput="saveAll()"></div>
+      <div class="field"><label>शिक्षण अवधि</label><input type="text" class="f-hours" value="8" oninput="saveAll()"></div>
+    </div>
+
+    <div class="field lp-fullwidth lp-capacity">
+      <label>अपेक्षित अधिगम परिणाम (Learning Outcomes)</label>
+      <textarea class="f-capacity" oninput="autoResize(this); saveAll();"></textarea>
+    </div>
+
+    <table class="plan-table">
+      <thead>
+        <tr>
+          <th>चरण (5Es)</th>
+          <th>विषय वस्तु एवं विस्तार</th>
+          <th>शिक्षण गतिविधियाँ</th>
+          <th>शिक्षण सहायक सामग्री</th>
+          <th>मूल्यांकन प्रश्न</th>
+          <th>शिक्षक का स्व-आकलन</th>
+        </tr>
+      </thead>
+      <tbody class="stageBody"></tbody>
+    </table>
+
+    <div class="resources-row">
+      <div class="field"><label>प्रमुख शब्दावली एवं व्याकरण</label><textarea class="f-grammar" oninput="autoResize(this); saveAll();"></textarea></div>
+      <div class="field"><label>विस्तृत गतिविधि / प्रोजेक्ट कार्य</label><textarea class="f-project" oninput="autoResize(this); saveAll();"></textarea></div>
+    </div>
+
+    <div class="signature-row">
+      <div class="field"><label>शिक्षक के हस्ताक्षर</label><input type="text" class="f-teacherSign" oninput="saveAll()"></div>
+      <div class="field"><label>प्रधान अध्यापक के हस्ताक्षर</label><input type="text" class="f-hmSign" oninput="saveAll()"></div>
+    </div>
+
+    <div class="print-footer">
+      SCHOOL RESOURCE CENTER: <a href="https://bilingualmediumschools.blogspot.com/" target="_blank">https://bilingualmediumschools.blogspot.com/</a>
+    </div>
+  </div>
+</template>
+
+<script>
+const LESSON_DATABASE = {
+  "सेतुबंध": {
+    genre: "मौलिक अभ्यास", field: "हिन्दी साहित्य एवं भाषा कौशल", author: "हिन्दी पाठ्यपुस्तक", pageno: "01-05", hours: "6",
+    capacity: "पिछली कक्षाओं के ज्ञान की पुनरावृत्ति, बुनियादी व्याकरण और पठन कौशल का आकलन करना।",
+    grammar: "संज्ञा, सर्वनाम और सामान्य वाक्य संरचना।",
+    project: "पूर्व वर्ष के सीखे गए मुख्य शब्दों का एक छोटा शब्दಕೋश (Glossary) तैयार करना।",
+    stages: [
+      {desc: "प्रस्तावना: पिछली कक्षा की कहानियों और कविताओं पर अनौपचारिक बातचीत के ज़रिए पूर्व ज्ञान की परख करना।", activity: "पूर्व ज्ञान आधारित मौखिक चर्चा सत्र।", material: "पुरानी पाठ्यपुस्तकें, श्यामपट", eval: "पिछली कक्षा में आपने कौन सी कविता पढ़ी थी?", reflect: ""},
+      {desc: "अन्वेषण: छात्र आपस में मिलकर सरल शब्दों और वाक्यों को पहचानकर उनकी सूची बनाते हैं।", activity: "सहपाठी चर्चा और शब्द संकलन गतिविधि।", material: "कार्यपत्रिका, पेन", eval: "किन्हीं पाँच सरल शब्दों के अर्थ बताइए।", reflect: ""},
+      {desc: "स्पष्टीकरण: बुनियादी व्याकरण, वर्तनी और पठन के नियमों को श्यामपट पर पुनः दोहराना।", activity: "श्यामपट पर मुख्य नियमों का पुनरावलोकन।", material: "श्यामपट, रंगीन चौक", eval: "वाक्य बनाते समय किस बात का ध्यान रखना चाहिए?", reflect: ""},
+      {desc: "विस्तार: सरल वाक्यों का पठन और सुलेख अभ्यास।", activity: "सुलेख लेखन और पठन अभ्यास सत्र।", material: "अभ्यास पुस्तिका", eval: "सेतुबंध का मुख्य उद्देश्य क्या है?", reflect: ""},
+      {desc: "मूल्यांकन: मौखिक और लिखित पूर्व ज्ञान परीक्षण।", activity: "लिखित पुनरावलोकन कार्य।", material: "मूल्यांकन पत्र", eval: "क्या छात्र बुनियादी शब्दों को पढ़ पा रहे हैं?", reflect: "___"}
+    ]
+  },
+  "1. प्रार्थना": {
+    genre: "कविता / पठन", field: "नैतिक मूल्य एवं रचनात्मक लेखन", author: "हिन्दी पाठ्यपुस्तक", pageno: "06-08", hours: "8",
+    capacity: "ईश्वर वंदना या प्रार्थना के माध्यम से नैतिक मूल्यों, मानसिक शांति और सकारात्मकता का विकास करना।",
+    grammar: "पर्यायवाची शब्द और विलोम शब्द।",
+    project: "प्रार्थना से संबंधित कोई एक सुंदर कविता या श्लोक चार्ट पेपर पर लिखकर कक्षा में प्रदर्शित करना。",
+    stages: [
+      {desc: "प्रस्तावना: सुबह उठकर प्रार्थना करने से हमारे मन को मिलने वाली शांति और ऊर्जा पर विद्यार्थियों से चर्चा करना。", activity: "प्रार्थना के महत्व पर अनौपचारिक संवाद।", material: "प्रेरक चित्र, श्यामपट", eval: "दिन की शुरुआत प्रार्थना से क्यों करनी चाहिए?", reflect: ""},
+      {desc: "अन्वेषण: कविता की पंक्तियों का सस्वर वाचन करना और उनमें आए कठिन शब्दों को रेखांकित करना。", activity: "सस्वर पठन एवं शब्द रेखांकन गतिविधि।", material: "पाठ्यपुस्तक, पेंसिल", eval: "कविता में ईश्वर से क्या प्रार्थना की गई है?", reflect: ""},
+      {desc: "स्पष्टीकरण: कविता के मूल भाव और प्रत्येक पंक्ति का सरल अर्थ श्यामपट पर लिखकर समझाना。", activity: "श्यामपट पर भावार्थ और शब्दार्थ स्पष्टीकरण।", material: "श्यामपट, चौक", eval: "प्रार्थना कविता का मुख्य संदेश क्या है?", reflect: ""},
+      {desc: "विस्तार: प्रार्थना गीत का सामूहिक सस्वर गान करना और विद्यार्थियों से उनके अनुभव सुनना。", activity: "सामूहिक गायन एवं मौखिक अभिव्यक्ति।", material: "अभ्यास पुस्तिका", eval: "प्रार्थना गाने से हमारे भीतर क्या बदलाव आता है?", reflect: ""},
+      {desc: "मूल्यांकन: कविता के भावार्थ और शब्दार्थ से जुड़े प्रश्नों के लिखित उत्तर।", activity: "लिखित मूल्यांकन कार्य।", material: "मूल्यांकन पत्र", eval: "क्या छात्र कविता का केंद्रीय भाव समझ चुके हैं?", reflect: "___"}
+    ]
+  },
+  "2. मिर्च-मसाला": {
+    genre: "लोककथा / कहानी", field: "हिन्दी साहित्य एवं भाषा कौशल", author: "हिन्दी पाठ्यपुस्तक", pageno: "09-17", hours: "10",
+    capacity: "बात को बढ़ा-चढ़ाकर कहने की आदत (अतिशयोक्ति) के दुष्परिणामों को समझना और हास्य-बोध विकसित करना।",
+    grammar: "मुहावरे और लोकोक्तियाँ।",
+    project: "बात का बतंगड़ बनने वाली किसी अन्य हास्यप्रद घटना को अपने शब्दों में लिखना।",
+    stages: [
+      {desc: "प्रस्तावना: क्या आपने कभी किसी छोटी सी बात को बहुत बड़ा बनते देखा है? इस विषय पर बातचीत।", activity: "बात बढ़ाने की आदत पर अनौपचारिक चर्चा।", material: "कहानी के चित्र", eval: "बिना सोचे-समझे सुनी हुई बात पर विश्वास क्यों नहीं करना चाहिए?", reflect: ""},
+      {desc: "अन्वेषण: लोककथा को पढ़कर यह देखना कि कैसे एक छोटी सी बात पूरे गाँव में फैलकर विकृत हो जाती है।", activity: "रोचक पठन एवं घटनाक्रम विश्लेषण।", material: "पाठ्यपुस्तक, पेंसिल", eval: "कहानी में मुख्य अफवाह कैसे फैली?", reflect: ""},
+      {desc: "स्पष्टीकरण: लोककथा विधा की विशेषता और अफवाह फैलाने से होने वाले नुकसान को श्यामपट पर समझाना。", activity: "श्यामपट पर नैतिक शिक्षा और मुख्य बिंदु।", material: "श्यामपट, चौक", eval: "मिर्च-मसाला लगाने का मुहावरे का क्या अर्थ है?", reflect: ""},
+      {desc: "विस्तार: कहानी का नाट्य रूपांतरण (Role play) कक्षा में प्रस्तुत करना।", activity: "नाट्य प्रस्तुति एवं अभिनय गतिविधि।", material: "संवाद पर्चियाँ", eval: "अफवाहों से समाज में क्या नुकसान होता है?", reflect: ""},
+      {desc: "मूल्यांकन: लोककथा बोध के लिखित प्रश्नोत्तर।", activity: "लिखित मूल्यांकन।", material: "मूल्यांकन पत्र", eval: "क्या छात्र कहानी के हास्य और व्यंग्य को समझ गए हैं?", reflect: "___"}
+    ]
+  },
+  "3. मेरा देश, मेरी माँ": {
+    genre: "कहानी / गद्य", field: "नैतिक मूल्य एवं रचनात्मक लेखन", author: "हिन्दी पाठ्यपुस्तक", pageno: "18-27", hours: "10",
+    capacity: "देशभक्ति, मातृप्रेम और कर्तव्यपरायणता के उच्च आदर्शों को आत्मसात करना।",
+    grammar: "संज्ञा और उसके भेद, विशेषण।",
+    project: "देश के वीर जवानों या स्वतंत्रता सेनानियों पर एक संक्षिप्त रिपोर्ट तैयार करना।",
+    stages: [
+      {desc: "प्रस्तावना: देश की रक्षा करने वाले सैनिकों और उनकी माताओं के त्याग पर बातचीत करना।", activity: "देशभक्ति और मातृप्रेम पर प्रेरक चर्चा।", material: "सैनिकों के चित्र, भारत का नक्शा", eval: "माँ और मातृभूमि में क्या समानता है?", reflect: ""},
+      {desc: "अन्वेषण: कहानी का सस्वर एवं मौन पठन कर देशभक्ति के मुख्य दृश्यों को रेखांकित करना।", activity: "गहन पठन एवं भाव संकलन।", material: "पाठ्यपुस्तक", eval: "कहानी का मुख्य नायक अपने देश के लिए क्या करता है?", reflect: ""},
+      {desc: "स्पष्टीकरण: कर्तव्य और देशप्रेम के नैतिक मूल्यों तथा व्याकरण में संज्ञा-विशेषण के प्रयोग को श्यामपट पर समझाना。", activity: "श्यामपट पर मूल्य शिक्षा और व्याकरण स्पष्टीकरण।", material: "श्यामपट, रंगीन चौक", eval: "कर्तव्य पथ पर अडिग रहना क्यों जरूरी है?", reflect: ""},
+      {desc: "विस्तार: 'मेरी मातृभूमि' विषय पर 5-6 मौलिक वाक्य लिखना।", activity: "रचनात्मक लेखन अभ्यास।", material: "अभ्यास पुस्तिका", eval: "मातृभूमि की सेवा करना हमारा परम धर्म क्यों है?", reflect: ""},
+      {desc: "मूल्यांकन: कहानी आधारित प्रश्नोत्तर और व्याकरण परीक्षा।", activity: "लिखित मूल्यांकन कार्य।", material: "मूल्यांकन पत्र", eval: "क्या छात्रों में देशप्रेम की भावना जागृत हुई है?", reflect: "___"}
+    ]
+  },
+  "4. शिक्षा": {
+    genre: "कविता / पठन", field: "हिन्दी साहित्य एवं भाषा कौशल", author: "हिन्दी पाठ्यपुस्तक", pageno: "28-33", hours: "8",
+    capacity: "शिक्षा के वास्तविक अर्थ को समझना, ज्ञान प्राप्ति के प्रति लगन और सकारात्मक दृष्टिकोण पैदा करना।",
+    grammar: "तुकांत शब्द और वाक्य रचना।",
+    project: "शिक्षा के महत्व को दर्शाने वाले पाँच सुंदर सुलेख (Handwriting) लिखना।",
+    stages: [
+      {desc: "प्रस्तावना: शिक्षा हमारे जीवन को कैसे अंधकार से प्रकाश की ओर ले जाती है? इस पर चर्चा।", activity: "शिक्षा के प्रकाश पर प्रेरक बातचीत।", material: "दीपक या शिक्षा से जुड़े चित्र", eval: "शिक्षित व्यक्ति और अशिक्षित व्यक्ति में क्या अंतर है?", reflect: ""},
+      {desc: "अन्वेषण: कविता की पंक्तियों को लय के साथ पढ़ना और ज्ञान के महत्व को समझना।", activity: "सस्वर वाचन एवं भावार्थ चर्चा।", material: "पाठ्यपुस्तक", eval: "कविता में शिक्षा को किसके समान बताया गया है?", reflect: ""},
+      {desc: "स्पष्टीकरण: कविता के केंद्रीय भाव और भाषा की सुंदरता को श्यामपट पर समझाना。", activity: "श्यामपट पर कविता का सार लेखन।", material: "श्यामपट, चौक", eval: "ज्ञान प्राप्त करने की कोई उम्र क्यों नहीं होती?", reflect: ""},
+      {desc: "विस्तार: कविता का सामूहिक गायन तथा अपने जीवन में शिक्षा के लक्ष्य पर बोलना।", activity: "सामूहिक गायन एवं मौखिक अभिव्यक्ति।", material: "अभ्यास पुस्तिका", eval: "आप जीवन में क्या बनकर देश की सेवा करना चाहते हैं?", reflect: ""},
+      {desc: "मूल्यांकन: कविता की पंक्तियाँ पूरी करना और प्रश्नोत्तर।", activity: "लिखित मूल्यांकन।", material: "मूल्यांकन पत्र", eval: "क्या छात्र शिक्षा के महत्व को समझ गए हैं?", reflect: "___"}
+    ]
+  },
+  "5. महात्मा गांधी": {
+    genre: "व्यक्ति परिचय", field: "नैतिक मूल्य एवं रचनात्मक लेखन", author: "हिन्दी पाठ्यपुस्तक", pageno: "34-38", hours: "10",
+    capacity: "महात्मा गांधी के जीवन दर्शन, सत्य, अहिंसा और सादा जीवन-उच्च विचार के सिद्धांतों से परिचित होना。",
+    grammar: "काल (Tense) और उनके भेद।",
+    project: "महात्मा गांधी के जीवन के मुख्य आंदोलनों और उनके तीन बंदरों के संदेश का चार्ट बनाना।",
+    stages: [
+      {desc: "प्रस्तावना: राष्ट्रपिता महात्मा गांधी के बारे में आप क्या जानते हैं? उनके चश्मे और लाठी के प्रतीक पर चर्चा।", activity: "गांधी जी के व्यक्तित्व पर प्रारंभिक चर्चा।", material: "गांधी जी का चित्र, चरखा", eval: "राष्ट्रपिता किसे कहा जाता है?", reflect: ""},
+      {desc: "अन्वेषण: पाठ को पढ़कर गांधी जी के बचपन के सत्यवादी प्रयोगों और देश की आजादी में उनके योगदान को जानना।", activity: "व्यक्ति परिचय पठन एवं मुख्य बिंदु संकलन।", material: "पाठ्यपुस्तक, पेंसिल", eval: "गांधी जी ने देश को स्वतंत्र कराने के लिए कौन सा मुख्य मार्ग अपनाया?", reflect: ""},
+      {desc: "स्पष्टीकरण: सत्य और अहिंसा का पाठ, सादा जीवन उच्च विचार की अवधारणा तथा काल (Tense) के नियमों को श्यामपट पर समझाना。", activity: "श्यामपट पर गांधी जी के मूल्य और व्याकरण स्पष्टीकरण।", material: "श्यामपट, रंगीन चौक", eval: "अहिंसा का मार्ग अपनाना क्यों बुद्धिमानी है?", reflect: ""},
+      {desc: "विस्तार: गांधी जी के प्रिय भजन 'वैष्ण जन तो तेने कहिये...' का गायन और उसका अर्थ समझना।", activity: "भजन गायन एवं भावार्थ सत्र।", material: "भजन की लिरिक्स", eval: "सत्य के प्रयोग पुस्तक से हमें क्या शिक्षा मिलती है?", reflect: ""},
+      {desc: "मूल्यांकन: जीवनी आधारित प्रश्नोत्तर और काल परिवर्तन का अभ्यास।", activity: "लिखित मूल्यांकन कार्य।", material: "मूल्यांकन पत्र", eval: "क्या छात्र गांधी जी के जीवन मूल्यों से परिचित हो गए हैं?", reflect: "___"}
+    ]
+  },
+  "6. समाचार पत्र की आत्मकथा": {
+    genre: "आत्मकथा", field: "हिन्दी साहित्य एवं भाषा कौशल", author: "हिन्दी पाठ्यपुस्तक", pageno: "39-49", hours: "10",
+    capacity: "समाचार पत्र के जन्म से लेकर घर-घर पहुँचने तक की यात्रा को समझना, पठन संस्कृति और जनसंचार माध्यमों का ज्ञान पाना।",
+    grammar: "पर्यायवाची और कारक चिन्ह।",
+    project: "पुराने समाचार पत्रों के विज्ञापनों और मुख्य समाचारों को काटकर एक 'न्यूज़ कोलाज' तैयार करना。",
+    stages: [
+      {desc: "प्रस्तावना: सुबह आपके घर में अखबार (समाचार पत्र) कौन पढ़ता है? अखबार में हमें क्या-क्या जानने को मिलता है?", activity: "समाचार पत्र के उपयोग पर अनौपचारिक बातचीत।", material: "अखबार (News paper)", eval: "रोजाना समाचार पत्र पढ़ना क्यों फायदेमंद है?", reflect: ""},
+      {desc: "अन्वेषण: आत्मकथा शैली में लिखे गए पाठ को पढ़ना और एक समाचार पत्र की दिनचर्या को समझना।", activity: "गहन पठन एवं आत्मकथा विधा विश्लेषण।", material: "पाठ्यपुस्तक", eval: "समाचार पत्र की छपाई और वितरण कैसे होता है?", reflect: ""},
+      {desc: "स्पष्टीकरण: आत्मकथा (Autobiography) विधा की विशेषता, जनसंचार का महत्व और व्याकरणिक बिंदुओं को श्यामपट पर समझाना。", activity: "श्यामपट पर आत्मकथा के मुख्य बिंदु लेखन।", material: "श्यामपट, चौक", eval: "डिजिटल युग में भी प्रिंट मीडिया का क्या महत्व है?", reflect: ""},
+      {desc: "विस्तार: किसी समाचार पत्र के लिए एक छोटी सी विज्ञापन या बाल समाचार की रिपोर्ट तैयार करना।", activity: "रचनात्मक पत्रकारिता गतिविधि।", material: "अभ्यास पुस्तिका, पेन", eval: "अखबार का सबसे दिलचस्प पृष्ठ आपको कौन सा लगता है?", reflect: ""},
+      {desc: "मूल्यांकन: पाठ बोध और आत्मकथा आधारित प्रश्नोत्तर।", activity: "लिखित मूल्यांकन।", material: "मूल्यांकन पत्र", eval: "क्या छात्र समाचार पत्र की उपयोगिता समझ चुके हैं?", reflect: "___"}
+    ]
+  },
+  "7. बंदर बाँट": {
+    genre: "कविता / एकांकी अंश", field: "नैतिक मूल्य एवं रचनात्मक लेखन", author: "हिन्दी पाठ्यपुस्तक", pageno: "50-56", hours: "10",
+    capacity: "आपसी झगड़े और मूर्खता से तीसरे व्यक्ति को लाभ होने की नैतिक शिक्षा पाना, नाटक/एकांकी का मंचन करना।",
+    grammar: "संज्ञा, सर्वनाम और मुहावरे।",
+    project: "बंदर और दो बिल्लियों के मुखौटे (Masks) बनाकर कक्षा में इस कविता/एकांकी का अभिनय करना。",
+    stages: [
+      {desc: "प्रस्तावना: दो बिल्लियों की लड़ाई में चालाक बंदर द्वारा रोटी हथिया लेने की प्रसिद्ध कहानी पर चर्चा करना।", activity: "कहानी के प्लॉट पर प्रारंभिक बातचीत।", material: "बंदर और बिल्ली के चित्र", eval: "आपस में लड़ने से दूसरों को क्या मौका मिल जाता है?", reflect: ""},
+      {desc: "अन्वेषण: कविता/एकांकी के संवादों को अलग-अलग पात्रों की आवाज़ में हाव-भाव के साथ पढ़ना।", activity: "पात्र आधारित संवाद पठन।", material: "पाठ्यपुस्तक, संवाद पर्चियाँ", eval: "एकांकी में दोनों बिल्लियाँ किस बात पर झगड़ रही थीं?", reflect: ""},
+      {desc: "स्पष्टीकरण: 'आपस की फूट में तीसरा लाभ उठाता है' इस मुख्य नैतिक शिक्षा और व्याकरण को श्यामपट पर समझाना。", activity: "श्यामपट पर नैतिक शिक्षा और संवाद शैली का स्पष्टीकरण।", material: "श्यामपट, रंगीन चौक", eval: "चालाक बंदर ने दोनों बिल्लियों के साथ क्या न्याय किया?", reflect: ""},
+      {desc: "विस्तार: कक्षा में विद्यार्थियों द्वारा बिल्ली और बंदर बनकर इस प्रसंग का जीवंत अभिनय (Role play) करना।", activity: "नाट्य मंचन एवं अभिनय गतिविधि।", material: "मुखौटे, मेज-कुर्सी", eval: "इस एकांकी से आपको क्या बड़ी सीख मिलती है?", reflect: ""},
+      {desc: "मूल्यांकन: एकांकी बोध और संवाद आधारित लिखित प्रश्न।", activity: "लिखित मूल्यांकन कार्य।", material: "मूल्यांकन पत्र", eval: "क्या छात्र एकांकी के संदेश को समझ गए हैं?", reflect: "___"}
+    ]
+  },
+  "8. छुट्टी पत्र": {
+    genre: "पत्र-लेखन", field: "हिन्दी साहित्य एवं भाषा कौशल", author: "हिन्दी पाठ्यपुस्तक", pageno: "57-61", hours: "8",
+    capacity: "औपचारिक पत्र (Application/Letter) लिखने का सही प्रारूप, शिष्टाचार और भाषा की स्पष्टता सीखना।",
+    grammar: "पत्र लेखन के अंग (प्रारूप, संबोधन, विषय, हस्ताक्षर)।",
+    project: "आवश्यक कार्य हेतु दो दिन के अवकाश के लिए प्रधानाध्यापक को एक सुंदर औपचारिक पत्र अपनी कार्यपुस्तिका में लिखना।",
+    stages: [
+      {desc: "प्रस्तावना: यदि आपको विद्यालय में एक दिन की छुट्टी चाहिए, तो आप प्रधानाध्यापक को कैसे सूचित करेंगे? इस पर चर्चा।", activity: "पत्र लेखन की आवश्यकता पर बातचीत।", material: "नमूना पत्र (Sample letter)", eval: "पत्र कितने प्रकार के होते हैं?", reflect: ""},
+      {desc: "अन्वेषण: पुस्तक में दिए गए छुट्टी पत्र के प्रारूप (Format) को ध्यान से देखना और उसके विभिन्न अंगों को पहचानना।", activity: "पत्र प्रारूप विश्लेषण गतिविधि।", material: "पाठ्यपुस्तक, पेंसिल", eval: "पत्र की शुरुआत में किसे संबोधित किया जाता है?", reflect: ""},
+      {desc: "स्पष्टीकरण: सेवा में, विषय, महोदय, सविनय निवेदन है तथा आपका आज्ञाकारी शिष्य जैसे शब्दों के सही स्थान को श्यामपट पर समझाना。", activity: "श्यामपट पर पत्र का ढाँचा और प्रारूप बनाना।", material: "श्यामपट, चौक", eval: "पत्र के अंत में दाईं ओर क्या लिखा जाता है?", reflect: ""},
+      {desc: "विस्तार: बीमारी के कारण अवकाश हेतु एक नया पत्र अपने आप सोचकर ब्लैकबोर्ड की मदद से लिखना।", activity: "स्वतंत्र पत्र लेखन अभ्यास।", material: "अभ्यास पुस्तिका", eval: "पत्र में विषय लिखना क्यों महत्वपूर्ण होता है?", reflect: ""},
+      {desc: "मूल्यांकन: प्रारूप के अनुसार छुट्टी पत्र लिखने का व्यावहारिक परीक्षण।", activity: "पत्र लेखन मूल्यांकन।", material: "मूल्यांकन पत्र", eval: "क्या छात्र पत्र का सही प्रारूप लिख पा रहे हैं?", reflect: "___"}
+    ]
+  },
+  "9. मोबाइल का बोलबाला": {
+    genre: "एकांकी", field: "नैतिक मूल्य एवं रचनात्मक लेखन", author: "हिन्दी पाठ्यपुस्तक", pageno: "62-70", hours: "10",
+    capacity: "मोबाइल फोन के अत्यधिक उपयोग के लाभ और हानियों से अवगत होना, तकनीक के संतुलित प्रयोग की समझ विकसित करना।",
+    grammar: "विराम चिन्ह, मुहावरे और वाक्य शुद्धिकरण।",
+    project: "मोबाइल के अधिक उपयोग से होने वाले नुकसान पर एक जागरूकता नारा और चित्र वाला पोस्टर बनाना。",
+    stages: [
+      {desc: "प्रस्तावना: आज आपके घर में मोबाइल फोन का उपयोग किस-किस काम के लिए होता है? इस पर बच्चों से चर्चा करना।", activity: "तकनीक और बच्चों के जीवन पर अनौपचारिक संवाद।", material: "मोबाइल फोन का चित्र", eval: "मोबाइल हमारे लिए कब नुकसानदायक बन जाता है?", reflect: ""},
+      {desc: "अन्वेषण: एकांकी के विभिन्न पात्रों (मोबाइल, बच्चे, माता-पिता) के संवादों को कक्षा में पढ़कर समझना।", activity: "पात्र आधारित संवाद पठन एवं चर्चा।", material: "पाठ्यपुस्तक", eval: "एकांकी में मोबाइल फोन अपने बारे में क्या-क्या बताता है?", reflect: ""},
+      {desc: "स्पष्टीकरण: एकांकी विधा की विशेषता, मोबाइल के अत्यधिक प्रयोग से आँखों और स्वास्थ्य पर पड़ने वाले प्रभाव तथा व्याकरण को समझाना。", activity: "श्यामपट पर एकांकी के निष्कर्ष और स्वास्थ्य संदेश।", material: "श्यामपट, रंगीन चौक", eval: "स्क्रीन टाइम (Screen time) अधिक होने से क्या हानियाँ हैं?", reflect: ""},
+      {desc: "विस्तार: 'मोबाइल: वरदान या अभिशाप' विषय पर कक्षा में पक्ष-विपक्ष में छोटे विचार रखना।", activity: "लघु परिचर्चा एवं मौखिक अभिव्यक्ति।", material: "अभ्यास पुस्तिका", eval: "क्या हमें पढ़ाई के समय मोबाइल से दूर रहना चाहिए?", reflect: ""},
+      {desc: "मूल्यांकन: एकांकी बोध और वैचारिक प्रश्नों के लिखित उत्तर।", activity: "लिखित मूल्यांकन कार्य।", material: "मूल्यांकन पत्र", eval: "क्या छात्र मोबाइल के संतुलित प्रयोग का संदेश समझ गए हैं?", reflect: "___"}
+    ]
+  }
+};
+
+const STAGES = ["Engage","Explore","Explain","Expand","Evaluate"];
+const STORAGE_KEY = "hindi_class7_suman_plans_v1";
+let idCounter = 0;
+
+function autoResize(textarea) {
+  textarea.style.height = 'auto';
+  textarea.style.height = (textarea.scrollHeight + 2) + 'px';
+}
+
+function autoResizeAll() {
+  setTimeout(() => {
+    document.querySelectorAll('textarea').forEach(ta => autoResize(ta));
+  }, 50);
+}
+
+function buildStageRows(existingRows){
+  let rows = "";
+  STAGES.forEach((st, i)=>{
+    const d = (existingRows && existingRows[i]) ? existingRows[i] : {desc:"",activity:"",material:"",eval:"",reflect:""};
+    rows += `<tr data-stage="${st}">
+      <td class="stage-cell">${st}</td>
+      <td><textarea class="stg-desc" oninput="autoResize(this); saveAll();">${d.desc || ""}</textarea></td>
+      <td><textarea class="stg-activity" oninput="autoResize(this); saveAll();">${d.activity || ""}</textarea></td>
+      <td><textarea class="stg-material" oninput="autoResize(this); saveAll();">${d.material || ""}</textarea></td>
+      <td><textarea class="stg-eval" oninput="autoResize(this); saveAll();">${d.eval || ""}</textarea></td>
+      <td><textarea class="stg-reflect" oninput="autoResize(this); saveAll();">${d.reflect || ""}</textarea></td>
+    </tr>`;
+  });
+  return rows;
+}
+
+function onUnitChange(selectEl){
+  const card = selectEl.closest('.lesson-card');
+  const unitName = selectEl.value;
+  const lessonInfo = LESSON_DATABASE[unitName];
+  if(lessonInfo){
+    card.querySelector('.f-genre').value = lessonInfo.genre;
+    card.querySelector('.f-field').value = lessonInfo.field;
+    card.querySelector('.f-author').value = lessonInfo.author;
+    card.querySelector('.f-pageno').value = lessonInfo.pageno;
+    card.querySelector('.f-hours').value = lessonInfo.hours;
+    card.querySelector('.f-capacity').value = lessonInfo.capacity;
+    card.querySelector('.f-grammar').value = lessonInfo.grammar;
+    card.querySelector('.f-project').value = lessonInfo.project;
+    
+    const tbody = card.querySelector('.stageBody');
+    tbody.innerHTML = buildStageRows(lessonInfo.stages);
+    autoResizeAll();
+  }
+  saveAll();
+}
+
+function addLessonCard(unitKey = null, data = null){
+  const container = document.getElementById('plansContainer');
+  const tpl = document.getElementById('lessonTemplate');
+  const clone = tpl.content.cloneNode(true);
+  const card = clone.querySelector('.lesson-card');
+  idCounter++;
+  card.dataset.id = "card_" + Date.now() + "_" + idCounter;
+
+  container.appendChild(clone);
+  const added = container.lastElementChild;
+  const unitSelect = added.querySelector('.f-unitName');
+
+  if(data){
+    unitSelect.value = data.unitName || "सेतुबंध";
+    added.querySelector('.f-genre').value = data.genre || "मौलिक अभ्यास";
+    added.querySelector('.f-field').value = data.field || "हिन्दी साहित्य एवं भाषा कौशल";
+    added.querySelector('.f-date').value = data.date || "";
+    added.querySelector('.f-author').value = data.author || "";
+    added.querySelector('.f-pageno').value = data.pageno || "";
+    added.querySelector('.f-hours').value = data.hours || "8";
+    added.querySelector('.f-capacity').value = data.capacity || "";
+    added.querySelector('.f-grammar').value = data.grammar || "";
+    added.querySelector('.f-project').value = data.project || "";
+    added.querySelector('.f-teacherSign').value = data.teacherSign || "";
+    added.querySelector('.f-hmSign').value = data.hmSign || "";
+
+    const tbody = added.querySelector('.stageBody');
+    tbody.innerHTML = buildStageRows(data.stages);
+  } else if(unitKey) {
+    unitSelect.value = unitKey;
+    onUnitChange(unitSelect);
+  } else {
+    unitSelect.value = "सेतुबंध";
+    onUnitChange(unitSelect);
+  }
+  autoResizeAll();
+  saveAll();
+  return added;
+}
+
+function deleteCard(btn){
+  if(!confirm("क्या आप इस पाठ योजना को हटाना चाहते हैं?")) return;
+  const card = btn.closest('.lesson-card');
+  card.remove();
+  saveAll();
+}
+
+function printSingle(btn){
+  const card = btn.closest('.lesson-card');
+  document.querySelectorAll('.lesson-card').forEach(c=>c.classList.remove('print-target'));
+  card.classList.add('print-target');
+  document.body.classList.add('print-single');
+  autoResizeAll();
+  window.print();
+  setTimeout(()=>{
+    document.body.classList.remove('print-single');
+    card.classList.remove('print-target');
+  }, 500);
+}
+
+function printAll(){
+  const keys = Object.keys(LESSON_DATABASE);
+  const container = document.getElementById('plansContainer');
+  container.innerHTML = "";
+  keys.forEach(key => {
+    addLessonCard(key);
+  });
+  
+  document.body.classList.remove('print-single');
+  document.querySelectorAll('.lesson-card').forEach(c=>c.classList.remove('print-target'));
+  autoResizeAll();
+  setTimeout(() => {
+    window.print();
+  }, 300);
+}
+
+function loadAllLessons(){
+  const keys = Object.keys(LESSON_DATABASE);
+  const container = document.getElementById('plansContainer');
+  container.innerHTML = "";
+  keys.forEach(key => {
+    addLessonCard(key);
+  });
+  autoResizeAll();
+}
+
+function collectData(){
+  const school = {
+    schoolName: val('schoolName'), taluk: val('taluk'), district: val('district'),
+    cluster: val('cluster'), year: val('year'), className: val('className'),
+    subject: val('subject'), teacherName: val('teacherName')
+  };
+  const cards = [];
+  document.querySelectorAll('.lesson-card').forEach(card=>{
+    const stages = [];
+    card.querySelectorAll('.stageBody tr').forEach(tr=>{
+      stages.push({
+        desc: tr.querySelector('.stg-desc').value,
+        activity: tr.querySelector('.stg-activity').value,
+        material: tr.querySelector('.stg-material').value,
+        eval: tr.querySelector('.stg-eval').value,
+        reflect: tr.querySelector('.stg-reflect').value
+      });
+    });
+    cards.push({
+      unitName: card.querySelector('.f-unitName').value,
+      genre: card.querySelector('.f-genre').value,
+      field: card.querySelector('.f-field').value,
+      date: card.querySelector('.f-date').value,
+      author: card.querySelector('.f-author').value,
+      pageno: card.querySelector('.f-pageno').value,
+      hours: card.querySelector('.f-hours').value,
+      capacity: card.querySelector('.f-capacity').value,
+      grammar: card.querySelector('.f-grammar').value,
+      project: card.querySelector('.f-project').value,
+      teacherSign: card.querySelector('.f-teacherSign').value,
+      hmSign: card.querySelector('.f-hmSign').value,
+      stages: stages
+    });
+  });
+  return {school, cards};
+}
+function val(id){ const el = document.getElementById(id); return el ? el.value : ""; }
+
+let saveTimer = null;
+function saveAll(){
+  const status = document.getElementById('saveStatus');
+  status.textContent = "सहेजा जा रहा है...";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+      status.textContent = "✔ ऑटो-सेव हो गया (" + new Date().toLocaleTimeString() + ")";
+    }catch(e){
+      status.textContent = "⚠ सहेजने में विफल";
+    }
+  }, 400);
+}
+
+function resetToDefault(){
+  if(confirm("क्या आप सभी पाठ योजनाओं को रीसेट करना चाहते हैं?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    loadAll();
+  }
+}
+
+function loadAll(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  let data = null;
+  
+  if(raw){
+    try{
+      data = JSON.parse(raw);
+    }catch(e){
+      console.error(e);
+    }
+  }
+
+  if(data && data.school){
+    Object.keys(data.school).forEach(k=>{
+      const el = document.getElementById(k);
+      if(el) el.value = data.school[k] || "";
+    });
+  } else {
+    document.getElementById('className').value = "हिन्दी  8th standard";
+    document.getElementById('subject').value = "हिन्दी";
+    document.getElementById('year').value = "2026-27";
+  }
+  
+  const container = document.getElementById('plansContainer');
+  container.innerHTML = "";
+  
+  if(data && data.cards && data.cards.length){
+    data.cards.forEach(c=>addLessonCard(null, c));
+  } else {
+    addLessonCard();
+  }
+  autoResizeAll();
+}
+
+window.addEventListener('DOMContentLoaded', loadAll);
+window.addEventListener('load', autoResizeAll);
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <!-- ಇದು ಮೊಬೈಲ್‌ನಲ್ಲಿಯೂ ಡೆಸ್ಕ್‌ಟಾಪ್ ವ್ಯೂ ಬರುವುದನ್ನು ಖಚಿತಪಡಿಸುತ್ತದೆ -->
+    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <title>ನಿಮ್ಮ ಪೇಜ್ ಶೀರ್ಷಿಕೆ</title>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+<style>
+@media print{
+  .no-print{
+    display:none !important;
+  }
+}
+</style>
+
+<div class="no-print" style="text-align:center;margin:15px 0;">
+  <a href="https://bilingualmediumschools.blogspot.com/2026/04/home-page.html"
+     target="_blank"
+     style="display:inline-block;
+            background:#1565c0;
+            color:#fff;
+            text-decoration:none;
+            padding:10px 18px;
+            border-radius:8px;
+            font-weight:bold;
+            font-size:16px;">
+<br> ರಚನೆ: ಮನೋಹರ್ ಆರ್‌ ಕೆ.ಜಿ.ಎಫ್<br>
+    🌐 School Resource Centre – Click Here to Visit
+  </a>
+</div>
+
